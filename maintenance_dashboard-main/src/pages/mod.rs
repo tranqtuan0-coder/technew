@@ -1,0 +1,11 @@
+pub mod annual;
+pub mod change_password;
+pub mod dashboard;
+pub mod equipment;
+pub mod equipment_detail;
+pub mod history;
+pub mod import_export;
+pub mod login;
+pub mod monthly;
+pub mod not_found;
+pub mod settings;

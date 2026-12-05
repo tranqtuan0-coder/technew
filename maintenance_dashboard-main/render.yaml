@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: maintenance-dashboard
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false # nhập tay trong bảng điều khiển, không ghi vào file
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        value: "995"
+      - key: MAIL_TLS
+        value: ssl
+      - key: MAIL_USER
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_SUBJECT_PREFIX
+        value: "[beo.np.vvk]"
+      - key: MAIL_ACCEPT_INVALID_CERTS
+        value: "false"
+      - key: MAIL_INITIAL_SINCE_DAYS
+        value: "7"
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_SHEET_RANGE
+        sync: false
+      - key: GOOGLE_SA_KEY_JSON
+        sync: false
+      - key: RUST_LOG
+        value: info
+      - key: APP_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      - key: CSP_MODE
+        value: report

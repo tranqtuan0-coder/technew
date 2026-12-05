@@ -1,0 +1,114 @@
+[package]
+name = "maintenance_dashboard"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+leptos = { version = "0.8.0", features = ["nightly"] }
+leptos_router = { version = "0.8.0", features = ["nightly"] }
+axum = { version = "0.8.0", optional = true }
+console_error_panic_hook = { version = "0.1", optional = true }
+leptos_axum = { version = "0.8.0", optional = true }
+leptos_meta = { version = "0.8.0" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "signal", "sync"], optional = true }
+wasm-bindgen = { version = "0.2.106", optional = true }
+web-sys = { version = "0.3", features = ["File", "FileList", "HtmlInputElement", "Blob"], optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+tower-http = { version = "0.6", features = ["fs"], optional = true }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "migrate", "macros", "chrono", "uuid", "json"], optional = true }
+dotenvy = { version = "0.15", optional = true }
+csv = { version = "1", optional = true }
+unicode-normalization = { version = "0.1", optional = true }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"], optional = true }
+serde_json = { version = "1", optional = true }
+argon2 = { version = "0.5", optional = true }
+serde = { version = "1", features = ["derive"] }
+rust_xlsxwriter = { version = "0.84", optional = true }
+tracing = { version = "0.1", optional = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter"], optional = true }
+native-tls = { version = "0.2", optional = true }
+mail-parser = { version = "0.9", optional = true }
+sha2 = { version = "0.10", optional = true }
+hex = { version = "0.4", optional = true }
+jsonwebtoken = { version = "12", features = ["aws_lc_rs"], optional = true }
+reqwest = { version = "0.13", features = ["json", "form"], optional = true }
+beo-parser = { path = "crates/beo-parser", optional = true }
+
+[features]
+hydrate = [
+    "leptos/hydrate",
+    "dep:console_error_panic_hook",
+    "dep:wasm-bindgen",
+    "dep:web-sys",
+    "dep:wasm-bindgen-futures",
+]
+ssr = [
+    "dep:axum",
+    "dep:tokio",
+    "dep:leptos_axum",
+    "dep:tower-http",
+    "dep:sqlx",
+    "dep:dotenvy",
+    "dep:csv",
+    "dep:unicode-normalization",
+    "dep:chrono",
+    "dep:serde_json",
+    "dep:rust_xlsxwriter",
+    "dep:tracing",
+    "dep:tracing-subscriber",
+    "dep:native-tls",
+    "dep:mail-parser",
+    "dep:sha2",
+    "dep:hex",
+    "dep:jsonwebtoken",
+    "dep:reqwest",
+    "dep:beo-parser",
+    "dep:argon2",
+    "leptos/ssr",
+    "leptos_meta/ssr",
+    "leptos_router/ssr",
+]
+
+# Công cụ dòng lệnh (chỉ biên dịch khi bật feature ssr)
+[[example]]
+name = "import"
+required-features = ["ssr"]
+
+[[example]]
+name = "users"
+required-features = ["ssr"]
+
+# Băm mật khẩu cần tốc độ: biên dịch tối ưu ngay cả ở chế độ dev
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+# Cấu hình thu nhỏ file WASM khi build bản release
+[profile.wasm-release]
+inherits = "release"
+opt-level = 'z'
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.leptos]
+output-name = "maintenance_dashboard"
+site-root = "target/site"
+site-pkg-dir = "pkg"
+tailwind-input-file = "style/tailwind.css"
+assets-dir = "public"
+site-addr = "127.0.0.1:3000"
+reload-port = 3001
+end2end-cmd = "npx playwright test"
+end2end-dir = "end2end"
+browserquery = "defaults"
+bin-features = ["ssr"]
+bin-default-features = false
+lib-features = ["hydrate"]
+lib-default-features = false
+lib-profile-release = "wasm-release"

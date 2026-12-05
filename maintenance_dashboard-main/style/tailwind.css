@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Cho Tailwind quét class trong các file Rust */
+@source "../src";
+
+/* Ứng dụng dùng giao diện tối: ô nhập, thanh cuộn... vẽ theo màu tối */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0a0f1c;
+}
+
+/* Hiệu ứng xuất hiện: trượt nhẹ lên và hiện dần */
+@theme {
+  --animate-fade-up: fade-up 0.5s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
